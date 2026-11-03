@@ -8,7 +8,10 @@ export const PANCITO_POSES = {
   point: '/imagenes/ui/pancito/point.webp',
   wait: '/imagenes/ui/pancito/wait.webp',
   guide: '/imagenes/ui/pancito/guide.webp',
-  /** Unity “Pancito molido” — used for duel defeat. */
+  reading: '/imagenes/ui/pancito/reading.webp',
+  run: '/imagenes/ui/pancito/run.webp',
+  surprised: '/imagenes/ui/pancito/surprised.webp',
+  think: '/imagenes/ui/pancito/think.webp',
   defeated: '/imagenes/ui/pancito/defeated.webp',
 } as const
 

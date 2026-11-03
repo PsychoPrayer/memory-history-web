@@ -24,17 +24,18 @@ explorador que guía al jugador.
 - **Tests:** preguntas sobre las historias desbloqueadas.
 - **PancitoLandia:** partida libre con una baraja de 59 Pancitos.
 - **Logros**, **pista** (bombilla, una por nivel) y **juego sin conexión**.
-- **Sin cuentas ni servidor.** El progreso se guarda en cada dispositivo (ver 5.
-  Datos). Configuración → "Borrar todos mis datos" lo borra todo.
+- **Sin cuentas propias ni servidor.** El progreso se guarda en cada dispositivo y, si
+  el jugador conecta Google, también en su propio Google Drive (ver 5. Datos).
+  Configuración → "Borrar todos mis datos" lo borra todo.
 - **Avatares:** el jugador elige entre los 5 Pancitos.
 - **Libro de exploración:** tras los logos, el libro se abre al tocarlo
   (`components/BookOpening.tsx`); cada pantalla es una hoja sobre una mesa de madera y
   se cambia de pantalla pasando página (`components/PageTurn.tsx`).
 
 **El juego es para una sola persona y queremos mantenerlo simple y didáctico.** Los
-duelos, el desafío del día y las cuentas en la nube existieron y se quitaron a propósito
-(Iván no quiere depender de un servidor de pago). No los vuelvas a añadir sin que él lo
-pida.
+duelos, el desafío del día y las cuentas en la nube con servidor (Supabase) existieron y
+se quitaron a propósito (Iván no quiere depender de un servidor de pago). No los vuelvas
+a añadir sin que él lo pida. La copia en Google Drive sí la pidió: no necesita servidor.
 
 Se publica como **web** (Vercel) y como **app nativa** para App Store y Google Play
 (Capacitor).
@@ -131,6 +132,11 @@ node tools/icons.mjs   # regenera los iconos de public/icons
     `ios/App/App/ICloudSavePlugin.swift` (registrado en `AppViewController.swift`;
     permiso en `App.entitlements`). Si dispositivo e iCloud difieren, se fusionan con
     `mergeSavedStates()`.
+  - **Cuenta de Google (opcional):** `lib/googleDrive.ts` guarda una copia y la fusiona
+    igual: en Android en Google Play Juegos (`lib/playGames.ts`, `PlayGamesPlugin.java`,
+    ID en `res/values/games.xml`), en la web y el iPhone en la carpeta oculta de su
+    Google Drive. Se ofrece al entrar y en Configuración (`components/GoogleSave.tsx`).
+    Configuración de Play Console, Google Cloud y tiendas en `docs/google.md`.
 - Si añades un campo nuevo al guardado, contémplalo en `migrate()` (save.ts) y en
   `mergeSavedStates()` (mergeSave.ts).
 

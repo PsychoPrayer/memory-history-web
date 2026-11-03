@@ -4,6 +4,7 @@ import { AvatarPicker, PlayerBadge } from '../components/AvatarPicker'
 import { MuteButton } from '../components/MuteButton'
 import { Modal } from '../components/Modal'
 import { PancitoSprite, PancitoTip } from '../components/PancitoGuide'
+import { GoogleOffer, useGoogleOffer } from '../components/GoogleSave'
 import { STAR_TIP } from '../components/Stars'
 import {
   COUNTRY_NAME,
@@ -322,7 +323,7 @@ function HowToPlay({
     <Modal open onClose={onClose} width="wide">
       <h2 className="modal-title">{t('howToPlay')}</h2>
       <div className="guide-with-pancito">
-        <PancitoSprite pose="guide" className="guide-pancito" />
+        <PancitoSprite pose="reading" className="guide-pancito" />
         <ol className="guide-steps">
           <li>{t('guideStep1')}</li>
           <li>{t('guideStep2')}</li>
@@ -351,6 +352,7 @@ function Onboarding() {
   const t = useT()
   const settings = useSave((state) => state.settings)
   const [accepted, setAccepted] = useState(false)
+  const [googleOffer, closeGoogleOffer] = useGoogleOffer()
 
   if (!settings.languageChosen) {
     return (
@@ -396,6 +398,11 @@ function Onboarding() {
         </div>
       </Modal>
     )
+  }
+
+  /* Before the profile: a returning player gets their name and progress back. */
+  if (googleOffer) {
+    return <GoogleOffer onClose={closeGoogleOffer} />
   }
 
   if (!settings.profileSetupDone) {

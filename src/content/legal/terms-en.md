@@ -1,8 +1,8 @@
 # TERMS AND CONDITIONS OF USE AND PRIVACY POLICY
 ## MEMORY HISTORY
 
-**Last updated:** October 23, 2026
-**Version:** 4
+**Last updated:** October 31, 2026
+**Version:** 5
 
 ---
 
@@ -16,15 +16,15 @@ If you do not agree with any part of these Terms, do not use the Game.
 
 ## 2. WHAT MEMORY HISTORY IS
 
-Memory History is a free educational memory game about the history and culture of different countries. It includes a level campaign, illustrated stories, tests, achievements and a free mode (PancitoLandia). It is a single-player game: it has no accounts, chat or online features with other players. The Android and iPhone/iPad versions show ads (section 4.4); the web version does not.
+Memory History is a free educational memory game about the history and culture of different countries. It includes a level campaign, illustrated stories, tests, achievements and a free mode (PancitoLandia). It is a single-player game: it has no chat or online features with other players. The Android and iPhone/iPad versions show ads (section 4.5); the web version does not.
 
 In these Terms, "the Developer" is the team that creates and maintains the Game (see section 15).
 
 ---
 
-## 3. NO ACCOUNTS
+## 3. NO ACCOUNTS OF OUR OWN
 
-The Game **has no accounts or sign-in** and does not ask for an email address, phone number, real name, date of birth or any other personal data. Your progress is saved on your own device (see section 4).
+The Game **has no accounts of its own** and does not ask for an email address, phone number, real name, date of birth or any other personal data. Your progress is saved on your own device (see section 4). Optionally, you can connect your Google account to keep a copy of your progress in it (section 4.2).
 
 The cloud accounts that existed in earlier versions of the Game have been retired. The progress already on your device is kept. The data those accounts stored on our servers will be deleted completely; if you want us to delete it sooner, write to the address in section 15.
 
@@ -42,41 +42,53 @@ Your progress (levels, stars, stories, tests and achievements) and preferences (
 
 The Developer **has no servers that store your data** and cannot see your progress. The Google and iCloud copies are handled by Google and Apple under their own privacy policies, and you can turn them off in your device settings.
 
-### 4.2. Player name
+### 4.2. Optional copy in your Google account
+
+If you choose to, you can connect your Google account to keep a copy of your progress and preferences in it. This lets you get your progress back on another device.
+
+- **Android:** the copy is kept in your **Google Play Games** saved games. Google shares your Play Games player name with the Game, which is only shown in Settings; the Game does not receive your email.
+- **Web and iPhone/iPad:** the copy is kept in **your own Google Drive**, in a hidden folder reserved for the Game. The Game only asks for access to that folder: **it cannot see or change your other Drive files**. Google shares your name and email address with the Game; they are only shown in Settings so you know which account is connected, and are kept only on your device.
+- The Game talks to Google directly; the Developer does not receive or store this data.
+- You can disconnect your account in **Settings → Google copy**. The copy stays in your Google account until you delete it with **Erase all my data** (section 4.7) or remove the Game's access in your Google account settings (myaccount.google.com).
+
+The Game's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.
+
+### 4.3. Player name
 
 The player name you choose is shown only on your device. Do not use your real name if you share the device with other people.
 
-### 4.3. Technical providers
+### 4.4. Technical providers
 
 - **Vercel:** hosting of the web version.
-- **Google AdMob:** ads, only in the Android and iPhone/iPad versions (see section 4.4).
+- **Google AdMob:** ads, only in the Android and iPhone/iPad versions (see section 4.5).
+- **Google Play Games, Google Drive and Google Sign-In:** only if you connect your Google account (see section 4.2).
 - **Google Fonts:** the Game's typefaces. When they load, Google receives technical connection data such as your IP address.
 
 These providers may log basic technical data (such as your IP address) for security and operation, under their own privacy policies.
 
-### 4.4. Ads
+### 4.5. Ads
 
 The Android and iPhone/iPad versions show **Google AdMob** ads: a full-screen ad now and then when a match ends (never during one) and, if you choose, a short video in exchange for an extra hint. The web version has no ads.
 
 Because the Game is for all ages, **all ads are treated as directed to children**: they are not personalised, the device's advertising ID is not used, no tracking permission is requested, and only ads suitable for all audiences are shown. To show them, Google receives the technical data it needs (for example, IP address, device model and system, and whether an ad was seen or tapped), which it handles under its own privacy policy. The Developer does not receive this data in a way that identifies you.
 
-### 4.5. What the Game does not do
+### 4.6. What the Game does not do
 
-The Game shows no personalised ads; uses no tracking cookies; does not collect your location; builds no profiles; and does not access your contacts, photos or files.
+The Game shows no personalised ads; uses no tracking cookies; does not collect your location; builds no profiles; and does not access your contacts, photos or files (except the Game's copy in your Google account, if you connect it).
 
-### 4.6. Deleting your data
+### 4.7. Deleting your data
 
-You can delete everything the Game keeps about you at any time from **Settings → Erase all my data**: your progress in every country, your player name, avatar and settings on that device and, on iPhone and iPad, the iCloud copy. Deletion is immediate and permanent. You can also delete one country's progress from **Settings → Reset progress**, or clear the site data or uninstall the Game.
+You can delete everything the Game keeps about you at any time from **Settings → Erase all my data**: your progress in every country, your player name, avatar and settings on that device, the iCloud copy on iPhone and iPad, and the copy in your Google account if you connected it. Deletion is immediate and permanent. You can also delete one country's progress from **Settings → Reset progress**, or clear the site data or uninstall the Game.
 
-### 4.7. Your rights
+### 4.8. Your rights
 
-Depending on the law where you live (for example, the European Union's General Data Protection Regulation or United States privacy laws), you may have the right to access, correct or delete your data. Because your data is only on your devices, you can exercise these rights directly from the Game or your device settings. For any question, write to the address in section 15.
+Depending on the law where you live (for example, the European Union's General Data Protection Regulation or United States privacy laws), you may have the right to access, correct or delete your data. Because your data is only on your devices and in your own accounts, you can exercise these rights directly from the Game or your device settings. For any question, write to the address in section 15.
 
 ---
 
 ## 5. MINORS
 
-The Game is suitable for all ages. It asks for no personal data and does not let players communicate with other people. Parents or guardians are responsible for supervising the use of the Game by minors in their care.
+The Game is suitable for all ages. It asks for no personal data and does not let players communicate with other people. The optional Google connection should be made by an adult, or by a minor with the permission of a parent or guardian. Parents or guardians are responsible for supervising the use of the Game by minors in their care.
 
 ---
 
@@ -138,7 +150,7 @@ The Developer may change, expand or discontinue the Game or any of its features 
 
 ## 13. TERMINATION
 
-You can stop using the Game at any time, or delete all your data (section 4.6). The Developer may suspend or remove access for anyone who breaks these Terms. The sections on intellectual property, no warranties, limitation of liability and governing law survive termination.
+You can stop using the Game at any time, or delete all your data (section 4.7). The Developer may suspend or remove access for anyone who breaks these Terms. The sections on intellectual property, no warranties, limitation of liability and governing law survive termination.
 
 ---
 

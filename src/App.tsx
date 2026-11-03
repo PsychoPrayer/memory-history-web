@@ -21,6 +21,7 @@ import { PageTurnRoutes } from './components/PageTurn'
 import { BookOpening } from './components/BookOpening'
 import { initViewportRefit } from './lib/viewport'
 import { initICloud } from './lib/icloud'
+import { initGoogleDrive } from './lib/googleDrive'
 import { initAds } from './lib/ads'
 import { Intro } from './screens/Intro'
 import { Menu } from './screens/Menu'
@@ -46,6 +47,8 @@ export default function App() {
   useEffect(() => initViewportRefit(), [])
 
   useEffect(() => initICloud(), [])
+
+  useEffect(() => initGoogleDrive(), [])
 
   useEffect(() => initAds(), [])
 

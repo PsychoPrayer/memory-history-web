@@ -3123,6 +3123,8 @@ button {
 .guide-pancito {
   flex: 0 0 auto;
   width: min(9.5rem, 28vw);
+  aspect-ratio: 9 / 7;
+  object-fit: cover;
   margin-top: 0.2rem;
 }
 
@@ -5269,4 +5271,50 @@ body:has(.screen-game) .app-banner-offline {
   .match-bar-hint-refill {
     animation: none;
   }
+}
+
+/* ---------- Google copy (components/GoogleSave.tsx) ---------- */
+
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.google-mark {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.google-account {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.google-failed {
+  color: var(--vino);
+}
+
+.google-offer-sprite {
+  width: min(11rem, 50vw);
+}
+
+.btn-link {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  color: var(--tinta-media);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--tinta);
 }

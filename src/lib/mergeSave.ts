@@ -83,8 +83,24 @@ function mergeCountry(a: CountryProgress, b: CountryProgress): CountryProgress {
   }
 }
 
+/**
+ * Newer settings win, but first-run steps done on either side stay done, and a
+ * name and avatar chosen on one side are not lost to a fresh device's defaults.
+ */
 function preferNewerSettings(a: SettingsData, b: SettingsData, aNewer: boolean): SettingsData {
-  return aNewer ? { ...b, ...a } : { ...a, ...b }
+  const merged = aNewer ? { ...b, ...a } : { ...a, ...b }
+  const profile = !a.profileSetupDone && b.profileSetupDone ? b : !b.profileSetupDone && a.profileSetupDone ? a : null
+  return {
+    ...merged,
+    ...(profile && { playerName: profile.playerName, avatarId: profile.avatarId }),
+    languageChosen: a.languageChosen || b.languageChosen,
+    pancitoMet: a.pancitoMet || b.pancitoMet,
+    guideSeen: a.guideSeen || b.guideSeen,
+    profileSetupDone: a.profileSetupDone || b.profileSetupDone,
+    termsAccepted: a.termsAccepted || b.termsAccepted,
+    termsVersion: Math.max(a.termsVersion ?? 0, b.termsVersion ?? 0),
+    tipsSeen: unionStrings(a.tipsSeen ?? [], b.tipsSeen ?? []),
+  }
 }
 
 function preferNewerFree(a: FreeSettings, b: FreeSettings, aNewer: boolean): FreeSettings {

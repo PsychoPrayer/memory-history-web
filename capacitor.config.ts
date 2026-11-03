@@ -26,6 +26,16 @@ const config: CapacitorConfig = {
       launchAutoHide: true,
       showSpinner: false,
     },
+    /* Only Google (Drive save copy). Facebook off keeps its SDK and AD_ID out. */
+    SocialLogin: {
+      providers: {
+        google: true,
+        facebook: false,
+        apple: false,
+        twitter: false,
+      },
+      logLevel: 1,
+    },
   },
 }
 

@@ -11,7 +11,7 @@ const TIP_KEYS: TextKey[] = [
   'loadingTip8',
 ]
 
-const POSES: PancitoPose[] = ['guide', 'point', 'happy', 'wait']
+const POSES: PancitoPose[] = ['guide', 'point', 'happy', 'wait', 'reading', 'run', 'think', 'surprised']
 
 function prefersReducedMotion(): boolean {
   return (

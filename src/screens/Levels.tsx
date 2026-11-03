@@ -228,7 +228,7 @@ export function Levels() {
       <PancitoTip
         tipId="levels-atlas"
         textKey="tipLevelsAtlas"
-        pose="guide"
+        pose="run"
         className="pancito-tip-levels"
       />
 

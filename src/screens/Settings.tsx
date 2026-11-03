@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AvatarPicker, PlayerBadge } from '../components/AvatarPicker'
 import { Capacitor } from '@capacitor/core'
 import { OfflineDownload } from '../components/OfflineDownload'
+import { GoogleSettings } from '../components/GoogleSave'
 import { Header } from '../components/Header'
 import { Modal } from '../components/Modal'
 import {
@@ -110,6 +111,8 @@ export function Settings() {
           {t(platform === 'ios' ? 'saveWhereIos' : platform === 'android' ? 'saveWhereAndroid' : 'saveWhereWeb')}
         </p>
       </section>
+
+      <GoogleSettings />
 
       <OfflineDownload />
 

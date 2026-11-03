@@ -44,7 +44,7 @@ export function initICloud(): () => void {
   if (Capacitor.getPlatform() !== 'ios') return () => undefined
 
   let timer: ReturnType<typeof setTimeout> | null = null
-  registerSync((state) => {
+  const unregister = registerSync((state) => {
     if (timer) clearTimeout(timer)
     if (!state) {
       void ICloudSave.remove({ key: KEY }).catch(() => undefined)
@@ -69,7 +69,7 @@ export function initICloud(): () => void {
 
   return () => {
     if (timer) clearTimeout(timer)
-    registerSync(null)
+    unregister()
     void listening.then((handle) => handle.remove())
   }
 }

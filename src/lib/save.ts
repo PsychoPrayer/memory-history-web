@@ -265,23 +265,34 @@ function persist() {
   } catch {
     // Private browsing or quota full: match continues, just won't save.
   }
-  if (!suppressSync) syncHandler?.(state)
+  if (!suppressSync) notifySync(state)
   for (const listener of listeners) listener()
 }
 
-/** Receives every saved state, or null when the player erases everything (lib/icloud.ts). */
+/**
+ * Receives every saved state, or null when the player erases everything
+ * (lib/icloud.ts, lib/googleDrive.ts).
+ */
 type SyncHandler = (state: SavedState | null) => void
-let syncHandler: SyncHandler | null = null
+const syncHandlers = new Set<SyncHandler>()
 
-export function registerSync(fn: SyncHandler | null) {
-  syncHandler = fn
+/** Adds a cloud copy of the save; returns a function that removes it. */
+export function registerSync(fn: SyncHandler): () => void {
+  syncHandlers.add(fn)
+  return () => {
+    syncHandlers.delete(fn)
+  }
+}
+
+function notifySync(next: SavedState | null) {
+  for (const handler of syncHandlers) handler(next)
 }
 
 export function readState(): SavedState {
   return state
 }
 
-/** Replace the local save (e.g. after merging the iCloud copy) without echoing it back. */
+/** Replace the local save (e.g. after merging a cloud copy) without echoing it back. */
 export function hydrateState(next: SavedState, options?: { syncCloud?: boolean }) {
   state = migrate(next as unknown as Record<string, unknown>)
   suppressSync = !options?.syncCloud
@@ -292,7 +303,7 @@ export function hydrateState(next: SavedState, options?: { syncCloud?: boolean }
   }
   for (const listener of listeners) listener()
   suppressSync = false
-  if (options?.syncCloud) syncHandler?.(state)
+  if (options?.syncCloud) notifySync(state)
 }
 
 export function update(change: (previous: SavedState) => SavedState) {
@@ -428,20 +439,21 @@ export function clearAllProgress() {
 
 /**
  * Deletes everything the game keeps about the player: progress, name, avatar
- * and settings on this device, and the iCloud copy on iPhone. The game starts
- * again as on its first launch.
+ * and settings on this device, the iCloud copy on iPhone and the Google Drive
+ * copy when the player connected Google. The game starts again as on its
+ * first launch.
  */
 export function eraseAllData() {
   try {
-    localStorage.removeItem(STORAGE_KEY)
-    /* Sign-in tokens left by the old cloud accounts (Supabase, "sb-…"). */
+    /* The save, the Google link ("memoryhistory.…") and sign-in tokens left by
+       the old cloud accounts (Supabase, "sb-…"). */
     for (const key of Object.keys(localStorage)) {
-      if (key.startsWith('sb-')) localStorage.removeItem(key)
+      if (key.startsWith('memoryhistory.') || key.startsWith('sb-')) localStorage.removeItem(key)
     }
   } catch {
     /* nothing stored */
   }
-  syncHandler?.(null)
+  notifySync(null)
   state = initialState()
   for (const listener of listeners) listener()
 }

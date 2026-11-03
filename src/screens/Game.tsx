@@ -400,7 +400,7 @@ function Match({ matchKey, level, rules, deck }: MatchProps) {
         }}
       >
         <div className="hard-intro">
-          <PancitoSprite pose="wait" className="hard-intro-sprite" />
+          <PancitoSprite pose="surprised" className="hard-intro-sprite" />
           <h2 className="modal-title">{t('hardModeTitle')}</h2>
           <p className="modal-text">{t('hardModeBody')}</p>
           <button
@@ -598,7 +598,7 @@ function Match({ matchKey, level, rules, deck }: MatchProps) {
             {newStory[language].presentacion && (
               <p className="reward-intro">{newStory[language].presentacion}</p>
             )}
-            <PancitoCallout tipId="first-story" textKey="tipFirstStory" pose="guide" />
+            <PancitoCallout tipId="first-story" textKey="tipFirstStory" pose="reading" />
             <div className="modal-actions">
               <button type="button" className="btn-primary" onClick={readStory}>
                 {t('readStory')}
@@ -696,7 +696,7 @@ function Match({ matchKey, level, rules, deck }: MatchProps) {
 
       <Modal open={adFlow === 'offer'}>
         <h2 className="modal-title">{t('adHintTitle')}</h2>
-        <PancitoSprite pose="point" className="hard-intro-sprite" />
+        <PancitoSprite pose="think" className="hard-intro-sprite" />
         <p className="modal-text">{t('adHintBody')}</p>
         <div className="modal-actions">
           <button type="button" className="btn-primary" onClick={() => void watchForHint()}>

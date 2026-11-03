@@ -43,8 +43,8 @@ const BOOK_IMAGES = [
   '/imagenes/libro/pagina.webp',
   '/imagenes/libro/canto.webp',
   '/imagenes/intro/memory-history.webp',
-  '/imagenes/ui/pancito/happy.webp',
   '/imagenes/ui/pancito/guide.webp',
+  '/imagenes/ui/pancito/reading.webp',
 ]
 
 let imagesReady: Promise<void> | null = null
@@ -176,7 +176,7 @@ export function BookOpening() {
               <p className="bo-kicker">{t('bookDiaryOf')}</p>
               <p className="bo-name">{playerName || 'Pancito'}</p>
               <p className="bo-ornament" aria-hidden="true">❖</p>
-              <img className="bo-guide" src="/imagenes/ui/pancito/guide.webp" alt="" draggable={false} />
+              <img className="bo-guide" src="/imagenes/ui/pancito/reading.webp" alt="" draggable={false} />
             </div>
           </div>
 
@@ -202,7 +202,7 @@ export function BookOpening() {
             <div className="bo-face bo-front">
               <img className="bo-logo" src="/imagenes/intro/memory-history.webp" alt="Memory History" draggable={false} />
               <span className="bo-medal">
-                <img src="/imagenes/ui/pancito/happy.webp" alt="" draggable={false} />
+                <img src="/imagenes/ui/pancito/guide.webp" alt="" draggable={false} />
               </span>
               <span className="bo-title">{t('bookTitle')}</span>
             </div>

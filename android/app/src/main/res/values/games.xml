@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Play Games project id (Play Console > Play Games Services > Configuration: a number of about
+  twelve digits). While it is empty the Android app offers Google Drive instead, if that is set up
+  (src/lib/googleDrive.ts), or keeps the save on the phone only.
+-->
+<resources>
+    <string name="game_services_project_id" translatable="false">965555275036</string>
+</resources>

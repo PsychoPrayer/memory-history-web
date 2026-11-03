@@ -10,7 +10,7 @@ const AVATARS: AvatarOption[] = [
   { id: 'ui:guide', name: 'Pancito guía', image: '/imagenes/ui/pancito/guide.webp' },
   { id: 'ui:point', name: 'Pancito señal', image: '/imagenes/ui/pancito/point.webp' },
   { id: 'ui:wait', name: 'Pancito espera', image: '/imagenes/ui/pancito/wait.webp' },
-  { id: 'ui:defeated', name: 'Pancito molido', image: '/imagenes/ui/pancito/defeated.webp' },
+  { id: 'ui:defeated', name: 'Pancito triste', image: '/imagenes/ui/pancito/defeated.webp' },
 ]
 
 export function listAvatarOptions(): AvatarOption[] {
