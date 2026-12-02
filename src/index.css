@@ -1598,12 +1598,38 @@ button {
   gap: 0.9rem;
 }
 
+/* The story modal scrolls; its top bar (arrows + close) stays pinned. */
+.modal:has(.story-detail) {
+  padding-top: 0;
+}
+
 .story-browse {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.9rem 0 0.6rem;
+  background: var(--papel-claro);
+  border-bottom: 1px solid rgba(43, 33, 22, 0.16);
+}
+
+.story-browse-arrows {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  width: 100%;
+}
+
+.story-close {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
 .story-browse-arrow {
@@ -2229,7 +2255,9 @@ button {
 }
 
 .match-bar {
-  position: relative;
+  /* Stays in view if a large board ever needs scrolling on a small phone. */
+  position: sticky;
+  top: 0;
   flex: 0 0 auto;
   z-index: 20;
   display: flex;

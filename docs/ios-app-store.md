@@ -11,7 +11,7 @@ The `ios/` project is already in the repo. **Signing, Simulator, and Archive sti
 | App name | Memory History |
 | Company | PancitoGames |
 | Marketing version | `1.5.0` (Unity live was `1.3.0`; `1.4.0` was used on TestFlight) |
-| Build | `13` (must always increase; uploaded 2026-12-02. Builds 11–12 were 1.4.1 from an outdated checkout: do not submit them) |
+| Build | `14` (must always increase; uploaded 2026-12-02. Build 13 lacks the story close bar; builds 11–12 were 1.4.1 from an outdated checkout: do not submit them) |
 
 Same Bundle ID → same App Store listing. New version + higher build → update over Unity.
 

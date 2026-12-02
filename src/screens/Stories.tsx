@@ -130,31 +130,43 @@ export function Stories() {
         {open && (
           <article className="story-detail">
             <div className="story-browse" role="navigation" aria-label={t('stories')}>
+              <span className="story-browse-side" aria-hidden="true" />
+              <div className="story-browse-arrows">
+                <button
+                  type="button"
+                  className="btn-ghost story-browse-arrow"
+                  disabled={!hasPrevStory}
+                  aria-label={t('previousStory')}
+                  title={t('previousStory')}
+                  onClick={() => goStory(-1)}
+                >
+                  ←
+                </button>
+                <span className="story-browse-count">
+                  {t('storyOf', {
+                    a: Math.max(1, openIndex + 1),
+                    b: openStories.length,
+                  })}
+                </span>
+                <button
+                  type="button"
+                  className="btn-ghost story-browse-arrow"
+                  disabled={!hasNextStory}
+                  aria-label={t('nextStory')}
+                  title={t('nextStory')}
+                  onClick={() => goStory(1)}
+                >
+                  →
+                </button>
+              </div>
               <button
                 type="button"
-                className="btn-ghost story-browse-arrow"
-                disabled={!hasPrevStory}
-                aria-label={t('previousStory')}
-                title={t('previousStory')}
-                onClick={() => goStory(-1)}
+                className="btn-ghost story-close"
+                aria-label={t('close')}
+                title={t('close')}
+                onClick={() => setOpen(null)}
               >
-                ←
-              </button>
-              <span className="story-browse-count">
-                {t('storyOf', {
-                  a: Math.max(1, openIndex + 1),
-                  b: openStories.length,
-                })}
-              </span>
-              <button
-                type="button"
-                className="btn-ghost story-browse-arrow"
-                disabled={!hasNextStory}
-                aria-label={t('nextStory')}
-                title={t('nextStory')}
-                onClick={() => goStory(1)}
-              >
-                →
+                ✕
               </button>
             </div>
 
