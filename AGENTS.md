@@ -12,7 +12,7 @@ español; el código, los comentarios y los mensajes de commit van en inglés.
 ## 1. Qué es Memory History
 
 Un **juego de memoria educativo** sobre la historia y la cultura de distintos países,
-de **PancitoGames**. Gratis; las apps de Android e iOS tienen anuncios de AdMob (la web no). Lo protagoniza **Pancito**, un panecillo
+de **PancitoGames**. Gratis y, por ahora, sin anuncios. Lo protagoniza **Pancito**, un panecillo
 explorador que guía al jugador.
 
 - **Países jugables:** Venezuela, España y Estados Unidos (70 niveles y 54 historias
@@ -137,6 +137,9 @@ node tools/icons.mjs   # regenera los iconos de public/icons
     ID en `res/values/games.xml`), en la web y el iPhone en la carpeta oculta de su
     Google Drive. Se ofrece al entrar y en Configuración (`components/GoogleSave.tsx`).
     Configuración de Play Console, Google Cloud y tiendas en `docs/google.md`.
+  - **Iniciar sesión con Apple (opcional, solo iPhone/iPad):** `lib/appleAccount.ts` y
+    `components/AppleSave.tsx`. No pide nombre ni correo y no guarda nada: el progreso
+    sigue en iCloud. Sin servidor no se puede ofrecer en Android ni en la web.
 - Si añades un campo nuevo al guardado, contémplalo en `migrate()` (save.ts) y en
   `mergeSavedStates()` (mergeSave.ts).
 
@@ -144,9 +147,10 @@ node tools/icons.mjs   # regenera los iconos de public/icons
 - **Nada de donaciones ni enlaces de pago externos** (Ko-fi, PayPal…): App Store y
   Google Play lo rechazan. Si algún día hay apoyo económico, será con las compras
   integradas de cada tienda.
-- **Anuncios:** solo Google AdMob y solo en las apps (`lib/ads.ts`, guía en
-  `docs/anuncios.md`). Siempre en modo niños: no personalizados, clasificación G, sin
-  identificador publicitario ni permiso de rastreo. Nunca anuncios durante una partida.
+- **Anuncios:** se quitaron para la primera publicación; se añadirán en una actualización
+  (cómo volver a ponerlos en `docs/anuncios.md`). Cuando vuelvan: solo Google AdMob, solo
+  en las apps y siempre en modo niños: no personalizados, clasificación G, sin
+  identificador publicitario ni permiso de rastreo. Nunca durante una partida.
 
 ---
 

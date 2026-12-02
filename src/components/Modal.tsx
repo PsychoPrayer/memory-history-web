@@ -27,7 +27,7 @@ export function Modal({ open, onClose, width = 'normal', titleId, children }: Pr
 
     const focusFirst = () => {
       const items = focusableElements(dialog)
-      ;(items[0] ?? dialog).focus()
+      ;(items[0] ?? dialog).focus({ preventScroll: true })
     }
     const id = window.requestAnimationFrame(focusFirst)
 

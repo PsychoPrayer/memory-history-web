@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Modal } from './Modal'
 import { PancitoSprite } from './PancitoGuide'
 import { playSound } from '../lib/audio'
+import { appleAvailable } from '../lib/appleAccount'
 import {
   connectGoogle,
   disconnectGoogle,
@@ -25,7 +26,7 @@ function GoogleMark() {
   )
 }
 
-function GoogleButton({ onDone }: { onDone?: (connected: boolean) => void }) {
+export function GoogleButton({ onDone }: { onDone?: (connected: boolean) => void }) {
   const t = useT()
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -90,11 +91,11 @@ export function GoogleOffer({ onClose }: { onClose: () => void }) {
   )
 }
 
-/** Pending once Google is set up here, if this device has not been asked yet. */
+/** Pending once Google is set up here, if this device has not been asked yet. iPhone gets AppleOffer. */
 export function useGoogleOffer(): [boolean, () => void] {
   const { kind, account } = useGoogle()
   const [closed, setClosed] = useState(googleOffered)
-  return [Boolean(kind) && !account && !closed, () => setClosed(true)]
+  return [Boolean(kind) && !appleAvailable() && !account && !closed, () => setClosed(true)]
 }
 
 function sinceText(language: 'es' | 'en', at: number, justNow: string): string {

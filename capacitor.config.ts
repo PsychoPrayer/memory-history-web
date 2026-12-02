@@ -16,7 +16,8 @@ const config: CapacitorConfig = {
     iosScheme: 'https',
   },
   ios: {
-    contentInset: 'automatic',
+    /* The CSS handles the notch (env(safe-area-inset-*)): iOS must not inset it twice. */
+    contentInset: 'never',
     preferredContentMode: 'mobile',
     backgroundColor: '#e8dcc0',
   },
@@ -26,12 +27,12 @@ const config: CapacitorConfig = {
       launchAutoHide: true,
       showSpinner: false,
     },
-    /* Only Google (Drive save copy). Facebook off keeps its SDK and AD_ID out. */
+    /* Google (Drive save copy) and Apple (iPhone sign-in). Facebook off keeps its SDK and AD_ID out. */
     SocialLogin: {
       providers: {
         google: true,
         facebook: false,
-        apple: false,
+        apple: true,
         twitter: false,
       },
       logLevel: 1,

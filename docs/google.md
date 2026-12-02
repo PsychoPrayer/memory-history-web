@@ -77,11 +77,8 @@ la web ni en el iPhone.
 ## Tiendas
 
 - **Google Play → Seguridad de los datos:** declarar "Nombre" (el de Play Juegos;
-  funcionalidad de la app, opcional, no compartido) además de lo de AdMob.
+  funcionalidad de la app, opcional, no compartido).
 - **App Store → Privacidad:** "Información de contacto: nombre y correo" vinculados a la
   identidad, uso "Funcionalidad de la app", no usados para rastreo.
-- **Apple (norma 4.8):** si una app usa inicio de sesión de terceros, Apple puede pedir
-  también "Iniciar sesión con Apple". Aquí Google no crea una cuenta en el juego: solo da
-  acceso a la copia en el Drive del propio jugador, y en iPhone el progreso ya se guarda
-  en iCloud sin cuenta. Si Apple lo pidiera en la revisión, se puede ocultar el botón de
-  Google en iPhone (`googleAvailable()`) sin tocar lo demás.
+- **Apple (norma 4.8):** en iPhone, "Iniciar sesión con Apple" aparece siempre junto a
+  Google (`components/AppleSave.tsx`).

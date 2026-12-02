@@ -221,8 +221,9 @@ function migrateLevelRecords(
   if (!raw || typeof raw !== 'object') return {}
   const out: Record<string, LevelRecord> = {}
   for (const [id, record] of Object.entries(raw as Record<string, Record<string, unknown>>)) {
+    /* A record only exists for a won level: older versions could save a win with 0 stars. */
     out[id] = {
-      stars: (record.estrellas ?? record.stars ?? 0) as Stars,
+      stars: Math.max(1, Number(record.estrellas ?? record.stars ?? 0)) as Stars,
       bestTime: (record.mejorTiempo ?? record.bestTime ?? 0) as number,
       fewestMistakes: (record.menosErrores ?? record.fewestMistakes ?? 0) as number,
     }

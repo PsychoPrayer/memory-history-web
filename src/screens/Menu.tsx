@@ -4,6 +4,7 @@ import { AvatarPicker, PlayerBadge } from '../components/AvatarPicker'
 import { MuteButton } from '../components/MuteButton'
 import { Modal } from '../components/Modal'
 import { PancitoSprite, PancitoTip } from '../components/PancitoGuide'
+import { AppleOffer, useAppleOffer } from '../components/AppleSave'
 import { GoogleOffer, useGoogleOffer } from '../components/GoogleSave'
 import { STAR_TIP } from '../components/Stars'
 import {
@@ -353,6 +354,7 @@ function Onboarding() {
   const settings = useSave((state) => state.settings)
   const [accepted, setAccepted] = useState(false)
   const [googleOffer, closeGoogleOffer] = useGoogleOffer()
+  const [appleOffer, closeAppleOffer] = useAppleOffer()
 
   if (!settings.languageChosen) {
     return (
@@ -401,6 +403,10 @@ function Onboarding() {
   }
 
   /* Before the profile: a returning player gets their name and progress back. */
+  if (appleOffer) {
+    return <AppleOffer onClose={closeAppleOffer} />
+  }
+
   if (googleOffer) {
     return <GoogleOffer onClose={closeGoogleOffer} />
   }

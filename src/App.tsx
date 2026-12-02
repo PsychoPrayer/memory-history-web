@@ -22,7 +22,7 @@ import { BookOpening } from './components/BookOpening'
 import { initViewportRefit } from './lib/viewport'
 import { initICloud } from './lib/icloud'
 import { initGoogleDrive } from './lib/googleDrive'
-import { initAds } from './lib/ads'
+import { initAppleAccount } from './lib/appleAccount'
 import { Intro } from './screens/Intro'
 import { Menu } from './screens/Menu'
 import { Sections } from './screens/Sections'
@@ -49,8 +49,8 @@ export default function App() {
   useEffect(() => initICloud(), [])
 
   useEffect(() => initGoogleDrive(), [])
+  useEffect(() => initAppleAccount(), [])
 
-  useEffect(() => initAds(), [])
 
   useEffect(() => {
     const unlock = () => unlockAudio()

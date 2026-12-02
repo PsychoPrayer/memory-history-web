@@ -10,8 +10,8 @@ The `ios/` project is already in the repo. **Signing, Simulator, and Archive sti
 | Bundle ID | `com.pancitogames.memoryhistory` |
 | App name | Memory History |
 | Company | PancitoGames |
-| Marketing version | `1.4.0` (Unity live was `1.3.0`) |
-| Build | `8` (Unity live was `7` — must always increase) |
+| Marketing version | `1.5.0` (Unity live was `1.3.0`; `1.4.0` was used on TestFlight) |
+| Build | `11` (must always increase; `10` was the last one uploaded) |
 
 Same Bundle ID → same App Store listing. New version + higher build → update over Unity.
 
@@ -20,14 +20,12 @@ Same Bundle ID → same App Store listing. New version + higher build → update
 ```bash
 git pull
 npm install
-npm run build
-npx cap sync ios
-npx cap open ios
+npm run cap:ios
 ```
 
 In Xcode:
 
-1. Target **App** → **Signing & Capabilities** → PancitoGames Team.
+1. Target **App** → **Signing & Capabilities** → PancitoGames Team. Check that **Sign in with Apple** and **iCloud → Key-value storage** are listed (both come from `App.entitlements`).
 2. Confirm Bundle Identifier is `com.pancitogames.memoryhistory`.
 3. Run on Simulator / device.
 4. **Product → Archive** → upload to App Store Connect (existing Memory History app).
@@ -44,6 +42,16 @@ Then Archive again (bump build number each upload).
 
 - Vite uses `base: './'` so assets load inside the native WebView.
 - Do not leave a `server.url` live-reload IP in production config.
-- Privacy labels: progress stays on the device and in the player's own iCloud, but the AdMob SDK collects usage/advertising and diagnostics data (not linked to identity, not used for tracking). See docs/anuncios.md. Do not put the app in the Kids category (no third-party ads allowed there).
+- Privacy labels: progress stays on the device and in the player's own iCloud, and there are no ads for now: declare no data collected. When ads come back, see docs/anuncios.md.
 - iCloud: in Xcode → Signing & Capabilities, add **iCloud** and tick **Key-value storage** (see `ios/App/App/App.entitlements`).
 - Android Play package is `com.pancitogames.memoryhistory2` (legacy listing). iOS stays `com.pancitogames.memoryhistory`. `npm run cap:android` patches the Android id after sync.
+
+## Before sending to review
+
+- **Test on a real iPhone (TestFlight):** Sign in with Apple, iCloud between two devices, the notch (`contentInset: never`), iPad layout.
+- **Xcode:** use a current release; Apple only accepts builds made with its recent SDKs.
+- **Screenshots:** iPhone 6.9" and iPad 13" (the app runs on iPad).
+- **Privacy policy URL:** `https://<web domain>/terms`.
+- **App Privacy:** no data collected (`PrivacyInfo.xcprivacy`). If the Google button is turned on for iPhone, add name and email.
+- **Age rating:** answer the questionnaire; the app has no ads for now.
+- **Review notes:** "Sign in with Apple is optional. It requests no name or email and no account is created on our side; progress is stored in the player's iCloud. No server is used, so no Apple tokens are obtained or stored. Settings → Erase all my data deletes everything the game keeps."

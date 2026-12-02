@@ -59,11 +59,11 @@ export function isUnlocked(
   return isBeaten(progress, previous.id)
 }
 
+/** Stars for a won match. A win always earns at least one, so the level counts as beaten. */
 export function computeStars(mistakes: number, thresholds: ErrorThresholds): Stars {
   if (mistakes <= thresholds.tres) return 3
   if (mistakes <= thresholds.dos) return 2
-  if (mistakes <= thresholds.una) return 1
-  return 0
+  return 1
 }
 
 export function totalStars(progress: CountryProgress): number {

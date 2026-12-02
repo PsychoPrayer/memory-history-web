@@ -1,20 +1,32 @@
 # Anuncios (Google AdMob)
 
-Solo en las apps de Android e iOS; la web no tiene anuncios. El código está en
-`src/lib/ads.ts`.
+> **Ahora mismo el juego no tiene anuncios.** Se quitaron para la primera publicación.
+> Para volver a ponerlos:
+>
+> 1. `npm install @capacitor-community/admob`.
+> 2. Copia `docs/anuncios-codigo/ads.ts.txt` a `src/lib/ads.ts`.
+> 3. En `App.tsx`: `useEffect(() => initAds(), [])`.
+> 4. En `screens/Game.tsx`, envuelve los botones de seguir jugando (siguiente nivel y
+>    reintentar, nunca volver al mapa): `void afterMatch().then(go)`.
+> 5. Vuelve a añadir el ID de app en `AndroidManifest.xml` e `Info.plist` (con
+>    `SKAdNetworkItems`), y `npx cap sync`.
+> 6. Sube `TERMS_VERSION` y recupera la sección de anuncios de los términos.
+> 7. Actualiza las declaraciones de las tiendas (más abajo).
+>
+> El resto de esta guía describe cómo funcionarán.
+
+Solo en las apps de Android e iOS; la web no tiene anuncios. El código está guardado en
+`docs/anuncios-codigo/ads.ts.txt`.
 
 ## Qué ve el jugador
 
-- **Pista extra:** cuando ya usó la pista gratis de un nivel, la bombilla muestra un ▶.
-  Al tocarla, el juego se pausa y pregunta si quiere ver un anuncio corto a cambio de
-  otra pista (máximo una extra por intento). Si no lo ve hasta el final, no hay pista.
-- **Anuncio a pantalla completa:** uno cada 4 partidas terminadas, al salir de la
-  pantalla de resultado (siguiente nivel, reintentar o volver al mapa). Nunca durante
-  una partida. Se cambia en `MATCHES_BETWEEN_INTERSTITIALS`.
-- **Sin anuncios a pantalla completa para jugadores nuevos:** no aparecen hasta que
-  el jugador gana los 10 niveles de la primera sección (Aprendiz) en algún país. Se
-  cambia en `LEVELS_BEFORE_INTERSTITIALS`. El vídeo de la pista extra sí está
-  disponible desde el principio, porque es opcional.
+- **Un solo tipo de anuncio, a pantalla completa:** uno cada 4 niveles, solo al seguir
+  jugando (siguiente nivel o reintentar). Volver al mapa no muestra anuncio ni cuenta.
+  Nunca durante una partida. Se cambia en `MATCHES_BETWEEN_INTERSTITIALS`.
+- **Sin anuncios para jugadores nuevos:** no aparecen hasta que el jugador gana los 10
+  niveles de la primera sección (Aprendiz) en algún país. Se cambia en
+  `LEVELS_BEFORE_INTERSTITIALS`.
+- La pista (bombilla) es una por nivel y no tiene anuncios.
 
 ## Modo niños (siempre activo)
 
@@ -36,9 +48,8 @@ de prueba y no pagan.
    (`com.pancitogames.memoryhistory`).
 3. En cada app, en **Configuración de la app → Contenido para niños / COPPA**, marca que
    la app está dirigida a niños, y en **Bloqueo → Clasificación máxima** elige **G**.
-4. Crea en cada app dos **bloques de anuncios**: "Bonificado" (pista extra) e
-   "Intersticial".
-5. Pásale a Claude los 6 identificadores (2 de app y 4 de bloques; no son secretos) para
+4. Crea en cada app un **bloque de anuncios** "Intersticial".
+5. Pásale a Claude los 4 identificadores (2 de app y 2 de bloques; no son secretos) para
    ponerlos en `src/lib/ads.ts`, `AndroidManifest.xml` e `Info.plist`, y poner
    `TESTING = false`.
 6. **app-ads.txt:** AdMob te da una línea; hay que publicarla en

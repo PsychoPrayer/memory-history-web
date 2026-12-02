@@ -1,8 +1,8 @@
 # TÉRMINOS Y CONDICIONES DE USO Y POLÍTICA DE PRIVACIDAD
 ## MEMORY HISTORY
 
-**Fecha de última actualización:** 31 de octubre de 2026
-**Versión:** 5
+**Fecha de última actualización:** 10 de noviembre de 2026
+**Versión:** 6
 
 ---
 
@@ -16,7 +16,7 @@ Si no está de acuerdo con alguna parte de estos Términos, no utilice el Juego.
 
 ## 2. QUÉ ES MEMORY HISTORY
 
-Memory History es un juego de memoria educativo y gratuito sobre la historia y la cultura de distintos países. Incluye una campaña por niveles, historias ilustradas, tests, logros y un modo libre (PancitoLandia). Es un juego para una sola persona: no tiene chat ni funciones en línea con otros jugadores. Las versiones para Android e iPhone/iPad muestran anuncios (sección 4.5); la versión web no.
+Memory History es un juego de memoria educativo y gratuito sobre la historia y la cultura de distintos países. Incluye una campaña por niveles, historias ilustradas, tests, logros y un modo libre (PancitoLandia). Es un juego para una sola persona: no tiene chat ni funciones en línea con otros jugadores. No tiene anuncios.
 
 En estos Términos, "el Desarrollador" es el equipo que crea y mantiene el Juego (ver sección 15).
 
@@ -24,7 +24,7 @@ En estos Términos, "el Desarrollador" es el equipo que crea y mantiene el Juego
 
 ## 3. SIN CUENTAS PROPIAS
 
-El Juego **no tiene cuentas propias** y no pide correo electrónico, número de teléfono, nombre real, fecha de nacimiento ni ningún otro dato personal. Su progreso se guarda en su propio dispositivo (ver sección 4). De forma opcional, puede conectar su cuenta de Google para guardar una copia de su progreso en ella (sección 4.2).
+El Juego **no tiene cuentas propias** y no pide correo electrónico, número de teléfono, nombre real, fecha de nacimiento ni ningún otro dato personal. Su progreso se guarda en su propio dispositivo (ver sección 4). De forma opcional, puede conectar su cuenta de Google para guardar una copia de su progreso en ella (sección 4.2) y, en iPhone y iPad, entrar con su cuenta de Apple (sección 4.1).
 
 Las cuentas en la nube que existían en versiones anteriores del Juego se han retirado. El progreso que ya estaba en su dispositivo se conserva. Los datos que esas cuentas guardaban en nuestros servidores se eliminarán por completo; si desea que los borremos antes, escriba a la dirección de la sección 15.
 
@@ -38,7 +38,7 @@ El progreso (niveles, estrellas, historias, tests y logros) y las preferencias (
 
 - **Versión web:** en el almacenamiento local de su navegador.
 - **Android:** en el móvil. Si tiene activada la copia de seguridad de Google, Android incluye el guardado del Juego en esa copia, dentro de su cuenta de Google, y lo recupera al reinstalar el Juego o cambiar de móvil.
-- **iPhone y iPad:** en el dispositivo y en su **iCloud**, para que el progreso aparezca en sus otros dispositivos de Apple con la misma cuenta.
+- **iPhone y iPad:** en el dispositivo y en su **iCloud**, para que el progreso aparezca en sus otros dispositivos de Apple con la misma cuenta. De forma opcional, puede entrar con **Iniciar sesión con Apple**: el Juego no guarda su nombre ni su correo, y solo recuerda en su dispositivo que ha entrado. Puede salir en **Configuración → Cuenta de Apple** y retirar el acceso en los ajustes de su cuenta de Apple.
 
 El Desarrollador **no tiene servidores que guarden sus datos** y no puede ver su progreso. Las copias de Google y de iCloud las gestionan Google y Apple según sus propias políticas de privacidad y puede desactivarlas en los ajustes de su dispositivo.
 
@@ -49,7 +49,7 @@ Si usted lo elige, puede conectar su cuenta de Google para guardar una copia de 
 - **Android:** la copia se guarda en sus partidas guardadas de **Google Play Juegos**. Google comparte con el Juego su nombre de jugador de Play Juegos, que solo se muestra en Configuración; el Juego no recibe su correo.
 - **Web e iPhone/iPad:** la copia se guarda en **su propio Google Drive**, en una carpeta oculta reservada para el Juego. El Juego solo pide permiso para esa carpeta: **no puede ver ni modificar sus otros archivos de Drive**. Google comparte con el Juego su nombre y su dirección de correo, que solo se muestran en Configuración para que sepa qué cuenta está conectada y se guardan únicamente en su dispositivo.
 - El Juego se comunica directamente con Google; el Desarrollador no recibe ni guarda esos datos.
-- Puede desconectar su cuenta en **Configuración → Copia en Google**. La copia sigue en su cuenta de Google hasta que la borre con **Borrar todos mis datos** (sección 4.7) o retire el acceso del Juego desde la configuración de su cuenta de Google (myaccount.google.com).
+- Puede desconectar su cuenta en **Configuración → Copia en Google**. La copia sigue en su cuenta de Google hasta que la borre con **Borrar todos mis datos** (sección 4.6) o retire el acceso del Juego desde la configuración de su cuenta de Google (myaccount.google.com).
 
 El uso que hace el Juego de la información recibida de las API de Google cumple la Política de Datos de Usuario de los Servicios de API de Google, incluidos los requisitos de uso limitado.
 
@@ -60,27 +60,21 @@ El nombre de jugador que elija solo se muestra en su dispositivo. No use su nomb
 ### 4.4. Proveedores técnicos
 
 - **Vercel:** alojamiento de la versión web.
-- **Google AdMob:** anuncios, solo en las versiones para Android e iPhone/iPad (ver sección 4.5).
 - **Google Play Juegos, Google Drive y Google Sign-In:** solo si conecta su cuenta de Google (ver sección 4.2).
+- **Apple (iCloud e Iniciar sesión con Apple):** en iPhone y iPad (ver sección 4.1).
 - **Google Fonts:** tipografías del Juego. Al cargarlas, Google recibe datos técnicos de conexión, como la dirección IP.
 
 Estos proveedores pueden registrar datos técnicos básicos (como la dirección IP) por seguridad y funcionamiento, según sus propias políticas de privacidad.
 
-### 4.5. Anuncios
+### 4.5. Lo que el Juego no hace
 
-Las versiones para Android e iPhone/iPad muestran anuncios de **Google AdMob**: un anuncio a pantalla completa de vez en cuando al terminar una partida (nunca durante ella) y, si usted lo elige, un vídeo corto a cambio de una pista extra. La versión web no tiene anuncios.
+El Juego no muestra anuncios; no usa cookies de seguimiento; no recopila su ubicación; no crea perfiles; y no accede a sus contactos, fotos ni archivos (salvo la copia del Juego en su cuenta de Google, si la conecta).
 
-Como el Juego es para todas las edades, **todos los anuncios se tratan como dirigidos a niños**: no son personalizados, no se usa el identificador publicitario del dispositivo, no se pide permiso para hacer seguimiento y solo se muestran anuncios aptos para todos los públicos. Para mostrarlos, Google recibe datos técnicos necesarios (por ejemplo, la dirección IP, el modelo y el sistema del dispositivo y si se vio o tocó un anuncio), que trata según su propia política de privacidad. El Desarrollador no recibe esos datos de forma que le permitan identificarle.
-
-### 4.6. Lo que el Juego no hace
-
-El Juego no muestra anuncios personalizados; no usa cookies de seguimiento; no recopila su ubicación; no crea perfiles; y no accede a sus contactos, fotos ni archivos (salvo la copia del Juego en su cuenta de Google, si la conecta).
-
-### 4.7. Borrar sus datos
+### 4.6. Borrar sus datos
 
 Puede borrar en cualquier momento todo lo que el Juego guarda sobre usted desde **Configuración → Borrar todos mis datos**: su progreso en todos los países, su nombre de jugador, su avatar y sus ajustes en ese dispositivo, la copia de iCloud en iPhone y iPad y la copia en su cuenta de Google si la conectó. El borrado es inmediato y definitivo. También puede borrar el progreso de un solo país desde **Configuración → Reiniciar progreso**, o borrar los datos del sitio o desinstalar el Juego.
 
-### 4.8. Sus derechos
+### 4.7. Sus derechos
 
 Según la ley aplicable a su lugar de residencia (por ejemplo, el Reglamento General de Protección de Datos de la Unión Europea o las leyes de privacidad de los Estados Unidos), puede tener derecho a acceder a sus datos, rectificarlos o eliminarlos. Como sus datos están solo en sus dispositivos y en sus propias cuentas, puede ejercer estos derechos directamente desde el Juego o los ajustes de su dispositivo. Para cualquier consulta, escriba a la dirección de la sección 15.
 
@@ -150,7 +144,7 @@ El Desarrollador puede modificar, ampliar o interrumpir el Juego o cualquiera de
 
 ## 13. TERMINACIÓN
 
-Puede dejar de usar el Juego en cualquier momento, o borrar todos sus datos (sección 4.7). El Desarrollador puede suspender o eliminar el acceso de quien incumpla estos Términos. Las secciones sobre propiedad intelectual, ausencia de garantías, limitación de responsabilidad y ley aplicable seguirán vigentes tras la terminación.
+Puede dejar de usar el Juego en cualquier momento, o borrar todos sus datos (sección 4.6). El Desarrollador puede suspender o eliminar el acceso de quien incumpla estos Términos. Las secciones sobre propiedad intelectual, ausencia de garantías, limitación de responsabilidad y ley aplicable seguirán vigentes tras la terminación.
 
 ---
 

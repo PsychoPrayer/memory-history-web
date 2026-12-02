@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AvatarPicker, PlayerBadge } from '../components/AvatarPicker'
 import { Capacitor } from '@capacitor/core'
 import { OfflineDownload } from '../components/OfflineDownload'
+import { AppleSettings } from '../components/AppleSave'
 import { GoogleSettings } from '../components/GoogleSave'
 import { Header } from '../components/Header'
 import { Modal } from '../components/Modal'
@@ -112,6 +113,7 @@ export function Settings() {
         </p>
       </section>
 
+      <AppleSettings />
       <GoogleSettings />
 
       <OfflineDownload />

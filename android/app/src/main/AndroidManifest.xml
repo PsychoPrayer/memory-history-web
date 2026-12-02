@@ -12,11 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <!-- AdMob app ID (Google test ID until the real one is set, see src/lib/ads.ts). -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
-
         <!-- Google Play Games: the game's Play Games project (res/values/games.xml). -->
         <meta-data
             android:name="com.google.android.gms.games.APP_ID"
@@ -51,6 +46,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Ads are child-directed: never read the advertising ID (Google Play Families policy). -->
+    <!-- Never read the advertising ID (Google Play Families policy). -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
 </manifest>
