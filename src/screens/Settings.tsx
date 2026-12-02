@@ -14,7 +14,7 @@ import {
   useSave,
   type TimeAssist,
 } from '../lib/save'
-import { setMusicVolume, playSound, syncMuteToMusic } from '../lib/audio'
+import { setMusicVolume, setEffectsVolume, playSound, syncMuteToMusic } from '../lib/audio'
 import { refitLayout } from '../lib/viewport'
 import { MuteButton } from '../components/MuteButton'
 import { useT } from '../lib/i18n'
@@ -101,8 +101,14 @@ export function Settings() {
           labelledBy="effects-volume-label"
           label={t('effectsVolume')}
           value={settings.effectsVolume}
-          onChange={(value) => setSetting('effectsVolume', value)}
-          onRelease={() => playSound('match')}
+          onChange={(value) => {
+            setSetting('effectsVolume', value)
+            setEffectsVolume()
+          }}
+          onRelease={() => {
+            setEffectsVolume()
+            playSound('card')
+          }}
         />
       </section>
 

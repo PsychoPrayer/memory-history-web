@@ -495,7 +495,8 @@ button {
   gap: 1rem;
   width: min(var(--hoja-max), calc(100% - var(--mesa-aire) * 2));
   margin: 0;
-  padding: 0.8rem clamp(1.1rem, 4vw, 2.6rem) 0.55rem;
+  /* Clear the notch / Dynamic Island in the native app. */
+  padding: calc(0.8rem + env(safe-area-inset-top, 0px)) clamp(1.1rem, 4vw, 2.6rem) 0.55rem;
   /* Double rule under the running head, like a chapter header. */
   border-bottom: 3px double rgba(43, 33, 22, 0.4);
   background: linear-gradient(180deg, #ebe0c6, var(--papel));
@@ -4411,7 +4412,7 @@ body:has(.screen-game) .app-banner-offline {
 
   .header {
     width: 100%;
-    padding: 0.65rem 0.9rem 0.45rem;
+    padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 0.9rem 0.45rem;
   }
 
   .screen:has(> .header) {

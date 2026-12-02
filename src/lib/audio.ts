@@ -34,8 +34,8 @@ const FILE_START_OFFSET: Partial<Record<SoundEffect, number>> = {
 
 let context: AudioContext | null = null
 let enabled = false
-const buffers = new Map<string, AudioBuffer>()
-const bufferLoads = new Map<string, Promise<AudioBuffer | null>>()
+let musicGain: GainNode | null = null
+let effectsGain: GainNode | null = null
 
 function audioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null
@@ -51,60 +51,51 @@ function audioContext(): AudioContext | null {
   return context
 }
 
-async function loadBuffer(path: string): Promise<AudioBuffer | null> {
-  const cached = buffers.get(path)
-  if (cached) return cached
-
-  const pending = bufferLoads.get(path)
-  if (pending) return pending
-
-  const load = (async () => {
-    try {
-      const response = await fetch(path)
-      if (!response.ok) return null
-      const raw = await response.arrayBuffer()
-      const ctx = audioContext()
-      if (!ctx) return null
-      const buffer = await ctx.decodeAudioData(raw.slice(0))
-      buffers.set(path, buffer)
-      return buffer
-    } catch {
-      return null
-    } finally {
-      bufferLoads.delete(path)
-    }
-  })()
-
-  bufferLoads.set(path, load)
-  return load
-}
-
-function playBuffer(buffer: AudioBuffer, volume: number, offset = 0) {
+/**
+ * iOS ignores HTMLAudioElement.volume. Music and effects go through these
+ * gain nodes so the sliders actually change loudness.
+ */
+function buses(): { music: GainNode; effects: GainNode } | null {
   const ctx = audioContext()
-  if (!ctx) return
-
-  const source = ctx.createBufferSource()
-  source.buffer = buffer
-
-  const gain = ctx.createGain()
-  gain.gain.value = Math.max(0, Math.min(1, volume))
-
-  source.connect(gain).connect(ctx.destination)
-  const startAt = Math.min(Math.max(0, offset), Math.max(0, buffer.duration - 0.01))
-  source.start(0, startAt)
+  if (!ctx) return null
+  if (!musicGain) {
+    musicGain = ctx.createGain()
+    musicGain.connect(ctx.destination)
+  }
+  if (!effectsGain) {
+    effectsGain = ctx.createGain()
+    effectsGain.connect(ctx.destination)
+  }
+  return { music: musicGain, effects: effectsGain }
 }
 
-function warmEffectFiles() {
-  for (const path of Object.values(FILES)) {
-    if (path) void loadBuffer(path)
+function applyMusicLevel() {
+  const bus = buses()
+  if (!bus) return
+  const level = isMuted() ? 0 : appliedMusicVolume()
+  bus.music.gain.setValueAtTime(level, bus.music.context.currentTime)
+}
+
+function whenRunning(run: () => void) {
+  const ctx = audioContext()
+  if (!ctx || ctx.state === 'running') {
+    run()
+    return
   }
+  void ctx.resume().then(run)
+}
+
+function applyEffectsLevel() {
+  const bus = buses()
+  if (!bus) return
+  const level = isMuted() ? 0 : Math.max(0, Math.min(1, effectsVolume()))
+  bus.effects.gain.setValueAtTime(level, bus.effects.context.currentTime)
 }
 
 export function unlockAudio() {
   if (enabled) return
   enabled = true
-  audioContext()
-  warmEffectFiles()
+  buses()
   if (pendingTrack) {
     const track = pendingTrack
     pendingTrack = null
@@ -130,14 +121,14 @@ export function isMuted() {
 
 /** Call after toggling `settings.muted` so looping music updates immediately. */
 export function syncMuteToMusic(forcedMuted?: boolean) {
+  applyMusicLevel()
+  applyEffectsLevel()
   if (!musicElement) return
   const muted = forcedMuted ?? isMuted()
-  if (muted) {
-    musicElement.volume = 0
+  if (muted || appliedMusicVolume() <= 0) {
     musicElement.pause()
     return
   }
-  musicElement.volume = appliedMusicVolume()
   if (musicElement.paused && enabled) {
     void musicElement.play().catch(() => {
       /* autoplay blocked until next gesture */
@@ -170,8 +161,8 @@ export function playMusic(track: Track) {
   }
   const source = MUSIC[track]
   if (currentSource === source && musicElement) {
-    musicElement.volume = appliedMusicVolume()
-    if (isMuted()) {
+    applyMusicLevel()
+    if (isMuted() || appliedMusicVolume() <= 0) {
       musicElement.pause()
       return
     }
@@ -183,31 +174,33 @@ export function playMusic(track: Track) {
   }
 
   stopMusic()
-  const element = new Audio(source)
-  element.loop = true
-  element.volume = appliedMusicVolume()
-  musicElement = element
-  currentSource = source
+  whenRunning(() => {
+    const element = new Audio(source)
+    element.loop = true
+    element.volume = 1
+    const ctx = audioContext()
+    const bus = buses()
+    if (ctx && bus) {
+      const node = ctx.createMediaElementSource(element)
+      node.connect(bus.music)
+    }
+    musicElement = element
+    currentSource = source
+    applyMusicLevel()
 
-  /* iOS ignores HTMLAudioElement.volume — pause instead of “silent” play. */
-  if (isMuted() || appliedMusicVolume() <= 0) {
-    return
-  }
+    if (isMuted() || appliedMusicVolume() <= 0) return
 
-  void element.play().catch(() => {
-    pendingTrack = track
+    void element.play().catch(() => {
+      pendingTrack = track
+    })
   })
 }
 
 export function dimMusicInMatch(active: boolean) {
   matchDim = active ? 0.5 : 1
+  applyMusicLevel()
   if (!musicElement) return
-  if (isMuted()) {
-    musicElement.volume = 0
-    musicElement.pause()
-    return
-  }
-  musicElement.volume = appliedMusicVolume()
+  if (isMuted() || appliedMusicVolume() <= 0) musicElement.pause()
 }
 
 export function stopMusic() {
@@ -217,13 +210,22 @@ export function stopMusic() {
 }
 
 export function setMusicVolume(value: number) {
-  if (!musicElement) return
-  if (isMuted()) {
-    musicElement.volume = 0
+  applyMusicLevel()
+  if (!musicElement || !enabled) return
+  if (isMuted() || value <= 0) {
     musicElement.pause()
     return
   }
-  musicElement.volume = Math.min(1, Math.max(0, value * 0.85 * matchDim))
+  if (musicElement.paused) {
+    void musicElement.play().catch(() => {
+      /* autoplay blocked until the next tap */
+    })
+  }
+}
+
+/** Effects slider. Updates the bus immediately so the next sound matches. */
+export function setEffectsVolume() {
+  applyEffectsLevel()
 }
 
 if (import.meta.hot) {
@@ -252,12 +254,13 @@ function tone({ from, to, duration, type = 'sine', volume = 1, delay = 0 }: Tone
   if (to !== undefined) oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, to), end)
 
   const gain = ctx.createGain()
-  const peak = Math.max(0.0001, volume * effectsVolume() * 0.28)
+  const peak = Math.max(0.0001, volume * 0.28)
   gain.gain.setValueAtTime(0.0001, start)
   gain.gain.exponentialRampToValueAtTime(peak, start + 0.012)
   gain.gain.exponentialRampToValueAtTime(0.0001, end)
 
-  oscillator.connect(gain).connect(ctx.destination)
+  const bus = buses()
+  oscillator.connect(gain).connect(bus ? bus.effects : ctx.destination)
   oscillator.start(start)
   oscillator.stop(end + 0.02)
 }
@@ -282,9 +285,10 @@ function noiseBurst(volume = 1) {
   filter.frequency.value = 900
 
   const gain = ctx.createGain()
-  gain.gain.value = volume * effectsVolume() * 0.4
+  gain.gain.value = volume * 0.4
 
-  source.connect(filter).connect(gain).connect(ctx.destination)
+  const bus = buses()
+  source.connect(filter).connect(gain).connect(bus ? bus.effects : ctx.destination)
   source.start()
 }
 
@@ -332,23 +336,37 @@ const SYNTHESIZED: Partial<Record<SoundEffect, () => void>> = {
 }
 
 function playFileEffect(effect: SoundEffect, path: string) {
-  const volume = effectsVolume()
-  const offset = FILE_START_OFFSET[effect] ?? 0
-  const ready = buffers.get(path)
-  if (ready) {
-    playBuffer(ready, volume, offset)
-    return
-  }
+  whenRunning(() => {
+    const ctx = audioContext()
+    const bus = buses()
+    if (!ctx || !bus) return
+    applyEffectsLevel()
 
-  // First tap after unlock: decode then play; later taps hit the cache.
-  void loadBuffer(path).then((buffer) => {
-    if (buffer) playBuffer(buffer, volume, offset)
+    const element = new Audio(path)
+    element.volume = 1
+    element.preload = 'auto'
+    const source = ctx.createMediaElementSource(element)
+    source.connect(bus.effects)
+
+    const offset = FILE_START_OFFSET[effect] ?? 0
+    const start = () => {
+      if (offset > 0 && Number.isFinite(element.duration) && element.duration > offset) {
+        element.currentTime = offset
+      }
+      void element.play().catch(() => {
+        source.disconnect()
+      })
+    }
+    if (element.readyState >= 1) start()
+    else element.addEventListener('loadedmetadata', start, { once: true })
+    element.addEventListener('ended', () => source.disconnect(), { once: true })
   })
 }
 
 export function playSound(effect: SoundEffect) {
   if (!enabled) return
   if (isMuted() || effectsVolume() <= 0) return
+  applyEffectsLevel()
 
   const file = FILES[effect]
   if (file) {
@@ -359,7 +377,8 @@ export function playSound(effect: SoundEffect) {
 }
 
 export function playStarSound(count: number) {
-  if (isMuted() || effectsVolume() <= 0) return
+  if (!enabled || isMuted() || effectsVolume() <= 0) return
+  applyEffectsLevel()
   for (let i = 0; i < count; i += 1) {
     if (!audioContext()) return
     tone({
