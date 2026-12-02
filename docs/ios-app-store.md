@@ -11,7 +11,7 @@ The `ios/` project is already in the repo. **Signing, Simulator, and Archive sti
 | App name | Memory History |
 | Company | PancitoGames |
 | Marketing version | `1.5.0` (Unity live was `1.3.0`; `1.4.0` was used on TestFlight) |
-| Build | `11` (must always increase; `10` was the last one uploaded) |
+| Build | `13` (must always increase; uploaded 2026-12-02. Builds 11–12 were 1.4.1 from an outdated checkout: do not submit them) |
 
 Same Bundle ID → same App Store listing. New version + higher build → update over Unity.
 
@@ -49,6 +49,7 @@ Then Archive again (bump build number each upload).
 ## Before sending to review
 
 - **Test on a real iPhone (TestFlight):** Sign in with Apple, iCloud between two devices, the notch (`contentInset: never`), iPad layout.
+- **Upload without the Organizer:** `xcodebuild -exportArchive` with `method app-store-connect` and `destination upload` works when Distribute App is stuck.
 - **Xcode:** use a current release; Apple only accepts builds made with its recent SDKs.
 - **Screenshots:** iPhone 6.9" and iPad 13" (the app runs on iPad).
 - **Privacy policy URL:** `https://<web domain>/terms`.
