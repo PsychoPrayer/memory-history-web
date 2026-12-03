@@ -133,13 +133,13 @@ descripción 4000, palabras clave 100 (separadas por comas, sin espacios).
 
 | Campo | Valor |
 | --- | --- |
-| Categoría principal | Juegos → Educativos (secundaria: Juegos → Puzle, o Educación) |
-| Clasificación por edades | Responder "No" / "Ninguno" a todo: sin anuncios, sin chat, sin compras, sin web abierta. Debería salir 4+. |
+| Categoría | Juegos → Puzle y Cartas; secundaria: Educación |
+| Clasificación por edades | 13+. Todo "No" / "Ninguna" salvo alcohol (vino, ron, sangría) y terror (La Sayona, El Silbón): "Poco frecuente". Sin esas dos bajaría. |
 | Privacidad de la app | "No se recopilan datos" (coincide con `PrivacyInfo.xcprivacy`). |
-| URL de la política de privacidad | `https://<dominio de la web>/terms` |
-| URL de soporte | La web del juego (Apple pide una URL, no un correo). El contacto de los términos es pancitogamesdev@gmail.com |
+| URL de la política de privacidad | `https://pancitogamesweb.vercel.app/privacy` |
+| URL de soporte y de marketing | `https://pancitogamesweb.vercel.app/` |
 | Compilación | 1.5.0 (14) |
-| Capturas | `capturas-app-store/iphone-6.9` (6,9") y `capturas-app-store/ipad-13` (13") |
+| Capturas | Obligatorias en iPhone de 6,3" (1206 × 2622): `capturas-app-store/iphone-6.3-es` y `-en`. Opcionales en 6,9": `iphone-6.9`. iPad 13": `ipad-13` (español) e `ipad-13-en` (inglés) |
 
 **Notas para la revisión (en inglés):**
 > Sign in with Apple is optional. It requests no name or email and no account is
